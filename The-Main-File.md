@@ -59,7 +59,7 @@ if self.gs.is_stalemate(self.gs.active_player()):
         return 0
 ```
 
-This block of code runs on every iteration of the infinite `while` loop and checks if any of players have been checkmated or stalemated. Once the condition is satisfied, it breaks out the infinite loop, and displays the appropriate message in the console, and the program gets terminated.
+The above block of code runs on every iteration of the infinite `while` loop and checks if any of players have been checkmated or stalemated. Once the condition is satisfied, it breaks out the infinite loop, and displays the appropriate message in the console, and the program gets terminated.
 
 ```python
 if not self.gs.white_to_move:
@@ -67,3 +67,101 @@ if not self.gs.white_to_move:
 ```
 
 Since the `GameMode` is `GameMode.PLAYER_VS_AI`, the AI plays as black. Thus, whenever black is to move, the `ai.make_move()` method is called with the current `GameState` as the parameter, and the AI does the appropriate job of making a move.
+
+```python
+pos = pygame.mouse.get_pos()
+file = pos[0] // SQ_SIZE
+rank = pos[1] // SQ_SIZE
+```
+
+The `pos` variable stores the position of the user's mouse click as $(x-coordinate, y-coordinate)$, and then individual values for `rank` and `file` are extracted by dividing the coordinates by the size of the squares in pixels. **Note that the coordinates returned by `pygame.mouse.get_pos()` do not depend on the position of the `pygame` window on the screen.** So it's easy to extract the exact coordinates of mouse clicks.
+
+```python
+if square_selected == (rank, file):
+        square_selected = ()
+        player_clicks = []
+        reset_colors()
+```
+
+The above block of code filters out duplicate clicks on the same square, so that duplicate clicks act as a way to cancel the current move.
+
+```python
+elif len(player_clicks) == 0:
+        if isinstance(self.gs.board[rank][file], WhiteSpace.WhiteSpace):
+                square_selected = ()
+                player_clicks = []
+                reset_colors()
+        else:
+                square_selected = (rank, file)
+                player_clicks.append(square_selected)
+
+                if (rank + file) % 2 == 0:
+                        board_colors[rank][file] = highlight_colors[0]
+                else:
+                        board_colors[rank][file] = highlight_colors[1]
+
+                # Highlight the legal moves of the selected piece.
+                if self.gs.board[rank][file].get_color() == self.gs.active_player():
+                        pseudo_legal_moves = move_generator.legal_moves(self.gs.board[rank][file], self.gs.board)
+                        lgl_moves = self.gs.legal_moves(pseudo_legal_moves).union(self.gs.special_moves(self.gs.board[rank][file]))
+                        for i in lgl_moves:
+                                target_rank = i.end_rank
+                                target_file = i.end_file
+                                if (target_rank + target_file) % 2 == 0:
+                                        board_colors[target_rank][target_file] = legal_move_colors[0]
+                                else:
+                                        board_colors[target_rank][target_file] = legal_move_colors[1]
+```
+
+Firstly, the above block of code checks if the initial selected square is a `WhiteSpace` (empty square), if it is a `WhiteSpace` the square is not selected. If it is not a `WhiteSpace` and is a square containing a piece, the selected square is higlighted according to the oddness and evenness of the ${rank + file}$ quantity. Then the `pseudo_legal_moves` are generated for the piece, and then the `legal_moves()` method from the `GameState` class filters out the illegal moves. At last the `special_moves` are generated (Castle, En-passant and Promotion) if applicable for the piece, and then added to the `set` of `legal_moves` with the help of `union()` method. This block of code is repeated many times for every applicable unique click.
+
+```python
+if len(player_clicks) == 2:
+        m = move.Move(player_clicks[0], player_clicks[1], self.gs.board)
+        valid = self.gs.make_move(m)
+
+        initial_rank = player_clicks[0][0]
+        initial_file = player_clicks[0][1]
+        final_rank = player_clicks[1][0]
+        final_file = player_clicks[1][1]
+```
+
+The above block of code checks if the user has clicked on two distinct squares. If so, it creates a `Move` object and triggers the `make_move()` function from the `GameState` class passing the created `Move` object. The `make_move()` function returns a `boolean` value, either `True` or `False` depicting the validity of the move. The returned `boolean` value is then stored in the `valid` variable which is used afterwards. Then the necessary parameters from the `player_clicks` list are extracted and are used afterwards.
+
+```python
+if valid:
+        player_clicks = []
+        square_selected = ()
+        reset_colors()
+```
+
+The `make_move()` function takes care of moving the piece on the board, and returning the appropriate signal. If `True` is returned, it means that the move was valid, and has been executed. All the variables and the colors of the board are reset to their default values afterwards. If the `make_move()` function returned `False`, it means either the move was invalid, or the player clicked on a friendly square. Afterwards the necessary checks are performed and the `legal_move` generation and board highlighting are performed if applicable.
+
+```python
+elif event.type == pygame.KEYDOWN:
+        if event.key == pygame.K_z:
+                self.gs.undo_move()
+                square_selected = ()
+                player_clicks = []
+                self.undo = True
+```
+
+The above block of code checks if the `Z` key is clicked upon, which then triggers the `undo_move()` function from the `GameState` class. So, the `Z` key acts as a way to undo your moves.
+
+```python
+draw_game_state(self.screen, self.gs)
+pygame.display.update()
+self.clock.tick(MAX_FPS)
+```
+
+The above block of code is run at every ${1/60}^{th}$ second and updates the current game display accordingly and if any event is triggered, the necessary updates are pushed to the display with the help of this block.
+
+```python
+if __name__ == '__main__':
+        main = Main()
+        main.mainloop()
+        pygame.quit()
+        sys.exit()
+```
+
+Finally the above code block checks if the file was run directly, and was not imported. Then it creates a `Main()` object.
