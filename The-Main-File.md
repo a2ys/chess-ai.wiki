@@ -156,7 +156,7 @@ self.clock.tick(MAX_FPS)
 
 The above block of code is run at every ${1/60}^{th}$ second and updates the current game display accordingly and if any event is triggered, the necessary updates are pushed to the display with the help of this block.
 
-## Scope checking and running the program
+## The name-main idiom
 
 ```python
 if __name__ == '__main__':
