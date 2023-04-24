@@ -154,7 +154,7 @@ highlight_colors = [(207, 172, 106), (197, 173, 96)]
 legal_move_colors = [(221, 89, 89), (197, 68, 79)]
 ```
 
-These variables store the list of colors used by the program in the format `[COLOR USED IN WHITE SQUARES, COLOR USED IN BLACK SQUARE]`, where each entry in the list is a tuple containing RGB values of the color in the sequence `(R, G, B)`. If you want to customize the colors in the program, you can edit these values.
+These variables store the list of colors used by the program in the format `[COLOR USED IN WHITE SQUARES, COLOR USED IN BLACK SQUARES]`, where each entry in the list is a tuple containing RGB values of the color in the sequence `(R, G, B)`. If you want to customize the colors in the program, you can edit these values.
 
 - `colors` variable contains the colors used by the board in its `idle` state, or when the user has triggered no event.
 - `highlight_colors` variable contains the colors which are used in highlighting the square selected by the user containing a piece.
