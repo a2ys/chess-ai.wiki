@@ -6,7 +6,7 @@ The basic documentation is provided in the [README.md](https://www.github.com/a2
 
 ### Why did I make this?
 
-> "Mark my words — A.I. is far more dangerous than nukes." - Elon Musk at SXSW
+> "Mark my words — A.I. is far more dangerous than nukes." - [Elon Musk at SXSW](https://www.cnbc.com/2018/03/13/elon-musk-at-sxsw-a-i-is-more-dangerous-than-nuclear-weapons.html)
 
 Well this statement does not seem to fit in the current scenarios considering the development of AI. Some great AI chatbots are out there including, but not limited to, ChatGPT by OpenAI, Bard by Google and LLaMA by Meta, but they have not grown to a level where they can threaten the human civilisation; and won't seem to grow to those heights for some decades.
 
