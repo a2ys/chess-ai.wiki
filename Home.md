@@ -2,7 +2,7 @@ Welcome to the wiki for Chess AI!
 
 The basic documentation is provided in the [README.md](https://www.github.com/a2ys/chess-ai/blob/master/README.md) file. Here you will find more documentation, and an in-depth knowledge about the project and how it was made.
 
-## Why did I make this?
+## Why Chess AI?
 
 > "Mark my words — A.I. is far more dangerous than nukes." - [Elon Musk at SXSW](https://www.cnbc.com/2018/03/13/elon-musk-at-sxsw-a-i-is-more-dangerous-than-nuclear-weapons.html)
 
@@ -22,4 +22,4 @@ This program was widely been tested by the unit tests I made, and by my friends 
 
 This chess AI has provided me, and will provide anyone onboarding a study on this project, a greater outlook on how to make computers work your way and abide by your rules, whilst adding value to your daily life, and solving complex problems.
 
-Chess is a problem which can never be solved, it is made clear when you see the number of possible games even just after 10 plies (10 moves in total by each player), but there always exists a best move!
+**Chess is one of the most beautiful problems in existence, and is one which can never be completely solved, but there always exists _a best move!_**
