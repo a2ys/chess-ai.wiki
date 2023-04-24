@@ -1,3 +1,5 @@
+## Table of Contents
+
 - ### [Home](https://github.com/a2ys/chess-ai/wiki/Home)
   - [Why Chess AI?](https://github.com/a2ys/chess-ai/wiki#why-chess-ai)
   - [Development](https://github.com/a2ys/chess-ai/wiki#development)
