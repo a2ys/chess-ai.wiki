@@ -13,7 +13,7 @@ It calls two methods whenever it is called:
 - `draw_squares()` - It is used to draw the squares visible to the user, based on values stored in `Constants.py` file. It uses the values `WIDTH`, `HEIGHT`, `DIMENSION` and `board_colors[][]` to be able to do so.
 - `draw_pieces()` - It draws the pieces on the board based on the current arrangement of all the pieces in the `board` array and placing them on appropriate squares with the piece images taken from the `IMAGES` dictionary, initialized at the beginning of the program.
 
-## The main class
+## The Main class
 
 The `Main` class is responsible for everything in the program, be it calling appropriate methods wherever necessary, and handling user events with the correct methods.
 
