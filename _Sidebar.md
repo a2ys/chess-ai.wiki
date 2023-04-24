@@ -13,6 +13,6 @@
   - [The main class](https://github.com/a2ys/chess-ai/wiki/The-Main-File#the-main-class)
     - [The init method](https://github.com/a2ys/chess-ai/wiki/The-Main-File#the-init-method)
     - [The mainloop](https://github.com/a2ys/chess-ai/wiki/The-Main-File#the-mainloop)
-  - [Scope checking and running the program](https://github.com/a2ys/chess-ai/wiki/The-Main-File#scope-checking-and-running-the-program)
+  - [The name-main idiom](https://github.com/a2ys/chess-ai/wiki/The-Main-File#the-name-main-idiom)
 - [The AI](https://github.com/a2ys/chess-ai/wiki/The-AI)
 - [Unit Testing](https://github.com/a2ys/chess-ai/wiki/Unit-Testing)
