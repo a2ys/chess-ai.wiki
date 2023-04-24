@@ -156,6 +156,8 @@ self.clock.tick(MAX_FPS)
 
 The above block of code is run at every ${1/60}^{th}$ second and updates the current game display accordingly and if any event is triggered, the necessary updates are pushed to the display with the help of this block.
 
+## Scope checking and running the program
+
 ```python
 if __name__ == '__main__':
         main = Main()
@@ -164,4 +166,4 @@ if __name__ == '__main__':
         sys.exit()
 ```
 
-Finally the above code block checks if the file was run directly, and was not imported. Then it creates a `Main()` object.
+The above code block checks if the file was run directly, and was not imported. Then it creates a `Main()` object which is responsible for the initialization of the `pygame` display. Then the `mainloop()` function is called to start the game logic. Once the player quits the game, or the program returns from the `mainloop()`, `pygame.quit()` closes `pygame` and `sys.exit()` exits the interpreter.
