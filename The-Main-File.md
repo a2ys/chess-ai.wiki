@@ -1,6 +1,6 @@
 The main file of this program incorporates the basic logic of the program, and is home to GUI of the program. It is responsible for handling all the user events, as well as carrying a `mainloop()` function to indefinitely check for events and updating the GUI based on the events. It is responsible for updating the current GameState of the program, changing behaviour of the program based on the selected game mode and broadcasting to the user appropriate prompts whenever a player is checkmated or stalemated.
 
-## The game state
+## Drawing the game state
 
 The `draw_game_state()` method is there for updating the current GUI of the program based on user events.
 
