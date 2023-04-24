@@ -10,7 +10,7 @@
 - [The GameState Class](https://github.com/a2ys/chess-ai/wiki/The-GameState-Class)
 - [The Main File](https://github.com/a2ys/chess-ai/wiki/The-Main-File)
   - [The game state](https://github.com/a2ys/chess-ai/wiki/The-Main-File#drawing-the-game-state)
-  - [The main class](https://github.com/a2ys/chess-ai/wiki/The-Main-File#the-main-class)
+  - [The Main class](https://github.com/a2ys/chess-ai/wiki/The-Main-File#the-main-class)
     - [The init method](https://github.com/a2ys/chess-ai/wiki/The-Main-File#the-init-method)
     - [The mainloop](https://github.com/a2ys/chess-ai/wiki/The-Main-File#the-mainloop)
   - [The name-main idiom](https://github.com/a2ys/chess-ai/wiki/The-Main-File#the-name-main-idiom)
